@@ -1,0 +1,19 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  host: localhost
+  username: postgres
+  password: Suji@2004  # <-- replace with YOUR real password
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+
+development:
+  <<: *default
+  database: url_shortener_development
+
+test:
+  <<: *default
+  database: url_shortener_test
+
+production:
+  <<: *default
+  url: <%= ENV['DATABASE_URL'] %>

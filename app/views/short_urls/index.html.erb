@@ -1,0 +1,77 @@
+<h1>Dashboard</h1>
+
+<hr>
+
+<h3>Statistics</h3>
+
+<p>
+    <strong>Total Links:</strong> <%= @total_links %><br>
+    <strong>Total Clicks:</strong> <%= @total_clicks %>
+</p>
+
+<% if @most_clicked.present? %>
+<p>
+    <strong>Most Clicked Link:</strong><br>
+    <%= @most_clicked.original_url %><br>
+    Clicks: <%= @most_clicked.clicks_count %>
+</p>
+<% end %>
+
+<hr>
+
+<h3>Recent Links</h3>
+
+<% if @recent_links.any? %>
+<% @recent_links.each do |recent| %>
+<p>
+    <%= recent.original_url %>
+    (<%= recent.clicks_count %> clicks)
+</p>
+<% end %>
+<% else %>
+<p>No recent links yet.</p>
+<% end %>
+
+<hr>
+
+<h2>Your Shortened URLs</h2>
+
+<%= link_to "Create New Short URL", new_short_url_path %>
+
+<hr>
+
+<% if @short_urls.any? %>
+<% @short_urls.each do |url| %>
+<p>
+    <strong>Original:</strong>
+    <%= url.original_url %>
+    <br><br>
+
+    <% full_url = url.full_short_url(request.base_url) %>
+
+    <strong>Short URL:</strong>
+    <%= link_to full_url,
+                  short_path(url.short_code),
+                  target: "_blank" %>
+
+    <button onclick="copyToClipboard('<%= full_url %>')">
+        Copy
+    </button>
+
+    <br><br>
+
+    <strong>Clicks:</strong>
+    <%= url.clicks_count %>
+    <br>
+
+    <% if url.expires_at.present? %>
+    <strong>Expires At:</strong>
+    <%= url.expires_at.strftime("%d %b %Y %I:%M %p") %>
+    <% end %>
+</p>
+
+<hr>
+<% end %>
+<% else %>
+<p>You have not created any short URLs yet.</p>
+<% end %>

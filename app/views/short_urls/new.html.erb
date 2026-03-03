@@ -1,0 +1,23 @@
+<h2>Create Short URL</h2>
+
+<%= form_with model: @short_url, local: true do |f| %>
+<div>
+    <%= f.label :original_url %><br>
+    <%= f.text_field :original_url %>
+</div>
+
+<br>
+<div>
+    <%= f.label :expires_at %><br>
+    <%= f.datetime_select :expires_at %>
+</div>
+<br>
+
+<div>
+    <%= f.submit "Generate Short URL" %>
+</div>
+<% end %>
+
+<br>
+
+<%= link_to "Back", root_path %>
